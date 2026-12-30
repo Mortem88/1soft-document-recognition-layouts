@@ -291,18 +291,15 @@ html{scrollbar-gutter:stable}
 .rpd-deploy .rp19 .rp7{padding:16px 0 0}
 .rpd-deploy .rp19 .deploy-photo{grid-column:3;grid-row:1;border-radius:9px;overflow:clip;box-shadow:var(--gallery-depth)}
 .deploy-photo img{width:100%;height:auto;outline:1px solid oklch(0 0 0 / .1);outline-offset:-1px}
-.doc-dialog{width:min(calc(100% - 24px),960px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--fine);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:0 16px 58px #051a3b55}
+.doc-dialog{width:min(calc(100% - 24px),1120px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--fine);border-radius:12px;background:var(--white);color:var(--ink);box-shadow:0 16px 58px #051a3b55}
 .doc-dialog::backdrop{background:#0b203ebd}
 .doc-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
 .doc-dialog .doc-tools{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:11px 15px;border-bottom:1px solid var(--fine)}
 .doc-dialog h2{font-size:18px;letter-spacing:0;max-width:none;line-height:1.3}
-.doc-dialog .doc-actions{display:flex;gap:7px}
 .doc-dialog button{min-height:44px;min-width:44px;padding:6px 10px;font:600 14px/1.2 var(--body);color:var(--blue);background:var(--surface-blue);border:1px solid var(--fine);border-radius:5px;cursor:pointer}
 .doc-dialog button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.doc-dialog button[aria-pressed="true"]{color:var(--on-blue);background:var(--blue)}
-.doc-dialog .doc-stage{overflow:auto;overscroll-behavior:contain;background:var(--surface-blue);padding:12px}
-.doc-dialog img{margin-inline:auto;max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto}
-.doc-dialog[data-zoom="full"] img{max-width:none;max-height:none;margin:0}
+.doc-dialog .doc-stage{min-width:0;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;overscroll-behavior:contain;background:var(--surface-blue);padding:12px}
+.doc-dialog img{margin-inline:auto;max-width:100%;width:auto;height:auto}
 @media(hover:hover){.doc-dialog button:hover{border-color:var(--blue)}.rpd-docs .rp29:hover img{box-shadow:0 12px 23px -11px #12335b80}}
 @media(max-width:980px){.rpd-deploy .rp19{grid-template-columns:repeat(2,minmax(0,1fr))}.rpd-deploy .rp19 .deploy-photo{grid-column:1/-1;grid-row:auto;max-width:620px}}
 @media(max-width:600px){.rp35{border-radius:16px}.rp10{border-radius:6px}.rp25 .rp5{grid-template-columns:32px 26px minmax(0,1fr)}.rp25 .rp5 h3{margin:0}.rp25 .rp5::before{min-height:30px;font-size:14px}.rpd-deploy .rp19{grid-template-columns:minmax(0,1fr)}.rpd-deploy .rp19 .deploy-photo{grid-column:1}.doc-dialog .doc-tools{padding:10px}.doc-dialog .doc-stage{padding:8px}.site-head details nav a,.product-nav details nav a{min-height:44px}}
@@ -340,7 +337,7 @@ html{scrollbar-gutter:stable}
 <article class="rp11"><h3>Проверка суммы до передачи в 1С</h3><p>Арифметический контроль помогает выявить возможную ошибку распознавания.</p><div class="rp36"><small>Количество × цена</small><strong>10 × 25 = 250 BYN</strong><small>Распознанная сумма</small><strong class="rp48">280 BYN — требуется проверка</strong></div><p>Бухгалтер сверяет значение с оригиналом и подтверждает корректные данные.</p></article>
 <article class="rp11"><h3>Контроль комплекта документов</h3><p>Сервис проверяет комплект поступивших документов по перечню, предусмотренному договором.</p><div class="rp36"><small>По условиям договора</small><strong>ТТН + акт</strong><small>Поступило</small><strong>ТТН</strong><small>Расхождение</small><strong class="rp48">Акт отсутствует</strong></div><p>Бухгалтер видит, какой документ необходимо запросить у поставщика.</p></article></div></div></section><section class="rp18 rpd-implementation" id="rpd-implementation"><div class="rp16"><h2>Подключение и запуск решения</h2><div class="rp14 rp27"><article class="rp11"><div class="rpd-icon-25 rp9"></div><h3>Анализ документооборота предприятия</h3><p>Изучение типов документов, объёмов обработки и используемых учётных систем.</p></article><article class="rp11"><div class="rpd-icon-26 rp9"></div><h3>Демонстрация на документах заказчика</h3><p>Проверка распознавания реквизитов, номенклатуры и табличных данных.</p></article><article class="rp11"><div class="rpd-icon-27 rp9"></div><h3>Настройка и интеграция</h3><p>Развёртывание решения, настройка правил обработки и обмена с 1С.</p></article><article class="rp11"><div class="rpd-icon-28 rp9"></div><h3>Запуск в эксплуатацию</h3><p>Обучение пользователей и сопровождение решения.</p></article></div></div></section><section class="rp18 rpd-faq" id="rpd-faq"><div class="rp16"><h2>Частые вопросы</h2><div class="rp8"><details><summary>Как загрузить ТТН в 1С со смартфона?</summary><p>Сотрудник фотографирует накладную в мобильном приложении или загружает файл. Бухгалтер проверяет распознанные реквизиты, подтверждает результат и передаёт данные в 1С.</p></details><details><summary>Можно ли подключить нашу конфигурацию 1С?</summary><p>Да. Решение можно интегрировать с любой конфигурацией на платформе «1С:Предприятие 8». Правила обмена настраиваются с учётом структуры справочников и документов вашей системы.</p></details><details><summary>Что происходит, если данные распознаны неоднозначно?</summary><p>Сомнительные реквизиты выделяются для проверки. Бухгалтер может сверить значения с оригиналом и внести корректировки.</p></details><details><summary>Создаётся ли документ без участия бухгалтера?</summary><p>Учётный документ формируется после подтверждения пользователем. Решение о проведении в 1С остаётся за уполномоченным сотрудником.</p></details><details><summary>Можно ли распознавать документы без интернета?</summary><p>Да. При локальном размещении мобильное приложение, сервер распознавания и 1С работают в корпоративной сети без передачи документов публичным облачным ИИ-сервисам.</p></details><details><summary>Можно ли добавить другие виды документов?</summary><p>Да. Для настройки нужны образцы документов и перечень извлекаемых данных. Правила проверки и обмена с 1С согласуются отдельно.</p></details><details><summary>Чем решение отличается от обычного OCR?</summary><p>Помимо распознавания текста и таблиц, сервис подбирает товары и единицы измерения по справочникам 1С и истории поставщика, проверяет суммы, выделяет сомнительные значения и формирует учётный документ после подтверждения.</p></details><details><summary>Можно ли обработать несколько накладных в одном PDF?</summary><p>Да. Сервис определяет границы документов в многостраничном PDF. Оператор может разделить, объединить или перенести страницы без повторного сканирования.</p></details><details><summary>Что делать, если не хватает документа в комплекте поставки?</summary><p>Сервис сопоставляет поступившие документы с перечнем по договору и показывает, каких документов не хватает. Бухгалтер может запросить их у поставщика.</p></details><details><summary>Дообучается ли система на исправлениях бухгалтера?</summary><p>Да. Система использует исправления и комментарии операторов для автоматического дообучения и учитывает разобранные ошибки при обработке следующих документов.</p></details><details><summary>Как оценить стоимость внедрения?</summary><p>Для оценки необходимо обсудить типы и объём документов, конфигурацию 1С, требования к размещению и правила обмена. Начать можно с демонстрации на ваших документах.</p></details></div></div></section>
 <section class="rp18 rpd-contact" id="rpd-contact"><div class="rp16"><div class="rp33"><h2>Посмотрите решение в работе</h2><p>Покажем, как искусственный интеллект распознаёт ваши документы, подбирает номенклатуру и помогает проверить данные перед передачей в 1С. Обсудим интеграцию с вашей учётной системой.</p></div><div class="rp2"><a class="rpd-order rpd-order-footer" href="tel:+375175510055"><span class="rpd-order-label">Связаться с нами</span></a><a href="tel:+375175510055">+375 17 55 100 55</a></div></div></section></div></main>
-<dialog class="doc-dialog" aria-labelledby="doc-title"><div class="doc-tools"><h2 id="doc-title"></h2><div class="doc-actions"><button type="button" data-zoom-toggle aria-pressed="false">100%</button><form method="dialog"><button autofocus aria-label="Закрыть просмотр">Закрыть</button></form></div></div><div class="doc-stage" tabindex="0" aria-label="Просмотр скана"><img alt=""></div></dialog><script>
+<dialog class="doc-dialog" aria-labelledby="doc-title"><div class="doc-tools"><h2 id="doc-title"></h2><form method="dialog"><button autofocus aria-label="Закрыть просмотр">Закрыть</button></form></div><div class="doc-stage" tabindex="0" aria-label="Просмотр скана"><img alt=""></div></dialog><script>
 
 const nav=document.querySelector('.product-nav');
 const links=[...nav.querySelectorAll('a[href^="#"]')];
@@ -367,7 +364,6 @@ if(typeof preview.showModal==='function'){
   const heading=preview.querySelector('h2');
   const image=preview.querySelector('img');
   const stage=preview.querySelector('.doc-stage');
-  const zoom=preview.querySelector('[data-zoom-toggle]');
   let trigger=null;
   for(const link of document.querySelectorAll('.rpd-document-photo')){
     link.addEventListener('click',event=>{
@@ -377,18 +373,10 @@ if(typeof preview.showModal==='function'){
       heading.textContent=link.closest('article').querySelector('h3').textContent;
       image.src=link.href;
       image.alt=link.querySelector('img').alt;
-      preview.dataset.zoom='fit';
-      zoom.setAttribute('aria-pressed','false');
       preview.showModal();
       stage.scrollTo(0,0);
     });
   }
-  zoom.addEventListener('click',()=>{
-    const full=preview.dataset.zoom!=='full';
-    preview.dataset.zoom=full?'full':'fit';
-    zoom.setAttribute('aria-pressed',String(full));
-    stage.scrollTo(0,0);
-  });
   preview.addEventListener('close',()=>trigger?.focus({preventScroll:true}));
 }
 
