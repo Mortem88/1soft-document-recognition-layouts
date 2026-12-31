@@ -258,6 +258,9 @@ img{max-width:100%;height:auto;display:block}
   .site-head details{display:block}
   .product-nav .wrap{justify-content:flex-start;gap:14px}
 }
+@media(max-width:1000px){
+  .kb-hero .kb-wrap{grid-template-columns:minmax(0,1fr)}
+}
 @media(max-width:850px){
   .kb-hero .kb-wrap,.security-grid,#kb-process .kb-wrap,#kb-features .kb-wrap,#kb-sources .kb-wrap,#kb-faq .kb-wrap{grid-template-columns:minmax(0,1fr);row-gap:18px}
   #kb-process .section-intro{margin-top:0}
