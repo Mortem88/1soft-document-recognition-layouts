@@ -7,7 +7,7 @@
   --stage:#eaf4fd;--label:#325679;--fine:#ccddec;--surface-blue:#f0f7fe;--on-blue:#f8fbff;--pale-blue:#d2e5fd;
   --depth:0 1px 2px #10284a0d,0 14px 36px -23px #10375b77;
   --focus:#965200;--rule:#adc3da;--faq-rule:#b9ccdf;--surface:#f4f8fc;--nav-ink:#e1efff;
-  --icon-size:1.625rem;--hero-icon-size:1.625rem;--nav-size:1rem;
+  --icon-size:1.625rem;--hero-icon-size:1.625rem;--nav-size:14px;
   --width:min(1280px,calc(100% - 2 * var(--gutter)));
   --sans:"Open Sans","Segoe UI",Arial,sans-serif;
   --menu-shadow:#11294022;--hero-neutral:#f8f8f4;--hero-blue:#e5effa;
@@ -294,10 +294,10 @@ img{max-width:100%;height:auto;display:block}
   .product-nav .wrap{overflow:visible;display:block}
   .product-nav .wrap>a{display:none}
   .product-nav details{display:block}
-  .product-nav summary{min-height:48px;padding:10px 0;cursor:pointer;font-weight:650;font-size:var(--nav-size)}
+  .product-nav summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
   .product-nav summary:focus-visible{outline-color:var(--white);outline-offset:-3px}
   .product-nav .nav-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-height:60svh;overflow:auto;overscroll-behavior:contain}
-  .product-nav a{white-space:normal;line-height:1.35}
+  .product-nav a{white-space:normal}
   .steps,.launch-grid,.cards,.checks,.kb-contact .kb-wrap{grid-template-columns:minmax(0,1fr)}
   .steps>*,.launch-grid>.kb-card{grid-template-columns:32px 26px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:9px}
   .steps>*::before,.launch-grid>*::before{width:32px;min-height:30px;font-size:14px}
