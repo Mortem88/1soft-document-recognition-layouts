@@ -6,7 +6,7 @@
   --gutter:clamp(16px,4vw,56px);--space:clamp(52px,6vw,88px);--gap:clamp(20px,3vw,44px);
   --stage:#eaf4fd;--label:#325679;--fine:#ccddec;--surface-blue:#f0f7fe;--on-blue:#f8fbff;--pale-blue:#d2e5fd;
   --depth:0 1px 2px #10284a0d,0 14px 36px -23px #10375b77;
-  --focus:#965200;--rule:#adc3da;--faq-rule:#b9ccdf;--surface:#f4f8fc;--nav-ink:#e1efff;
+  --focus:#965200;--rule:#adc3da;--faq-rule:#b9ccdf;--surface:#f4f8fc;--nav-ink:#e1efff;--nav-current:#acd5fb;
   --icon-size:1.625rem;--hero-icon-size:1.625rem;--nav-size:14px;
   --width:min(1280px,calc(100% - 2 * var(--gutter)));
   --sans:"Open Sans","Segoe UI",Arial,sans-serif;
@@ -88,6 +88,7 @@ img{max-width:100%;height:auto;display:block}
 .product-nav a{display:flex;align-items:center;min-height:48px;white-space:nowrap;color:var(--nav-ink);font-size:var(--nav-size);font-weight:650;text-decoration:none;border-bottom:3px solid transparent;padding:3px 0 0}
 .product-nav a:focus-visible{border-bottom-color:var(--nav-hover);color:var(--white)}
 .product-nav a:focus-visible{outline-offset:-3px;outline-color:var(--white)}
+.product-nav a[aria-current="location"]{border-bottom-color:var(--nav-current);color:var(--white)}
 .product-nav .nav-contact{color:var(--white)}
 .product-nav details{display:none}
 .tinted{background:var(--wash)}

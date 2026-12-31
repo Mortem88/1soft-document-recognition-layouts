@@ -7,7 +7,7 @@
 <title>1SOFT: Корпоративная база знаний</title>
 <meta name="description" content="Корпоративная база знаний 1SOFT: ИИ-поиск по документам, 1С и Битрикс24. Ответы со ссылками на источники, учёт прав доступа, локальное размещение." />
 <link rel="canonical" href="https://1soft.by/product/1soft-korporativnaya-baza-znaniy.html">
-<link rel="stylesheet" href="knowledge-base.css?v=6">
+<link rel="stylesheet" href="knowledge-base.css?v=7">
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="https://1soft.by/" aria-label="ЮКОЛА-ИНФО-Брест — главная"><img alt="ЮКОЛА-ИНФО-Брест" width="523" height="166" src="assets/yukola-logo.jpg"></a><nav class="main-nav" aria-label="Основное меню"><a href="https://1soft.by/product/">Решения</a><a href="https://1soft.by/introduction/">Внедрение</a><a href="https://1soft.by/projects/">Проекты</a><a href="https://1soft.by/price_lists/">Прайс</a><a href="https://1soft.by/news/">Новости</a><a href="https://1soft.by/company/">О компании</a><a href="https://1soft.by/contacts/">Контакты</a></nav><a class="primary-phone" href="tel:+375175510055">+375 17 55 100 55</a><details><summary>Меню</summary><nav aria-label="Основное меню"><a href="https://1soft.by/product/">Решения</a><a href="https://1soft.by/introduction/">Внедрение</a><a href="https://1soft.by/projects/">Проекты</a><a href="https://1soft.by/price_lists/">Прайс</a><a href="https://1soft.by/news/">Новости</a><a href="https://1soft.by/company/">О компании</a><a href="https://1soft.by/contacts/">Контакты</a></nav></details></div></header>
@@ -178,8 +178,49 @@
 </div>
 </section></main>
 <script>
-document.querySelector('.nav-menu').addEventListener('click', event => {
-  if (event.target.closest('a')) event.currentTarget.closest('details').open = false;
+const nav = document.querySelector('.product-nav');
+const navStrip = nav.querySelector('.wrap');
+const menu = nav.querySelector('details');
+const summary = menu.querySelector('summary');
+const links = [...nav.querySelectorAll('a[href^="#"]')];
+const sections = [...document.querySelectorAll('main > section[id]')];
+let frame = 0;
+let activeHash;
+
+function updateCurrentSection() {
+  frame = 0;
+  const offset = (summary.offsetHeight || nav.offsetHeight) + 32;
+  const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const section = atBottom ? sections.at(-1) : sections.findLast(item => item.getBoundingClientRect().top <= offset);
+  const nextHash = section ? '#' + section.id : '';
+  if (nextHash === activeHash) return;
+  activeHash = nextHash;
+
+  for (const link of links) {
+    if (link.hash === nextHash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+
+  const desktopLink = links.find(link => link.hash === nextHash);
+  if (desktopLink?.offsetWidth && navStrip.scrollWidth > navStrip.clientWidth) {
+    const item = desktopLink.getBoundingClientRect();
+    const strip = navStrip.getBoundingClientRect();
+    navStrip.scrollLeft += item.left < strip.left ? item.left - strip.left : Math.max(0, item.right - strip.right);
+  }
+}
+
+function scheduleCurrentSection() {
+  if (!frame) frame = requestAnimationFrame(updateCurrentSection);
+}
+
+addEventListener('scroll', scheduleCurrentSection, { passive: true });
+addEventListener('resize', scheduleCurrentSection);
+addEventListener('hashchange', scheduleCurrentSection);
+addEventListener('pageshow', scheduleCurrentSection);
+document.fonts.ready.then(scheduleCurrentSection);
+updateCurrentSection();
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
 });
 </script>
 </body>
