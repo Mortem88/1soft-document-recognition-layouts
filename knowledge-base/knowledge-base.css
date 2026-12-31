@@ -72,8 +72,8 @@ img{max-width:100%;height:auto;display:block}
 .answer-window{display:contents}
 .hero-source-panel{grid-row:1;padding:18px clamp(15px,2vw,26px) 0}
 .demo-source-title{display:block;color:var(--ink);font-size:16px;line-height:1.25;font-weight:700}
-.demo-sources{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:5px}
-.demo-source{display:inline-flex;align-items:center;gap:5px;color:var(--label);font-size:14px;font-weight:600}
+.demo-sources{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:10px}
+.demo-source{display:grid;grid-template-columns:var(--icon-size) minmax(0,1fr);align-items:center;gap:10px;max-width:100%;color:var(--label);font-size:14px;font-weight:600}
 .demo-question,.demo-answer{justify-self:end;width:min(calc(100% - 32px),460px);margin-right:16px;border:1px solid var(--line);background:var(--white)}
 .demo-question{grid-row:3;display:flex;align-items:center;gap:9px;border-bottom:0;border-radius:8px 8px 0 0;padding:15px 18px 9px;color:var(--ink);font-size:19px;font-weight:700;line-height:1.26}
 .demo-answer{grid-row:4;border-top:0;border-radius:0 0 8px 8px;margin-bottom:16px;padding:0 18px 14px;box-shadow:var(--depth)}
