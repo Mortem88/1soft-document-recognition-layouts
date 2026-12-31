@@ -157,8 +157,6 @@ img{max-width:100%;height:auto;display:block}
 .security-arrow{color:var(--security-arrow)}
 .security-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .security-note{margin-top:12px;color:var(--security-note);font-size:15px}
-.kb-section .launch-grid .kb-card{border:0;border-top:1px solid var(--rule);padding:16px 26px 0 0;background:var(--white)}
-.launch-grid .kb-card>.icon{margin-bottom:0}
 .checks .kb-card{background:var(--surface)}
 .faq-list{max-width:990px;margin-top:22px;border-top:1px solid var(--faq-rule)}
 .faq-list details{border-bottom:1px solid var(--faq-rule)}
@@ -188,7 +186,7 @@ img{max-width:100%;height:auto;display:block}
 #kb-process .kb-wrap,#kb-features .kb-wrap,#kb-sources .kb-wrap,#kb-faq .kb-wrap{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);column-gap:var(--gap);align-items:start}
 #kb-process .section-intro{margin-top:3px}
 .steps,.launch-grid{grid-column:1/-1;gap:18px}
-.steps>*,.kb-section .launch-grid .kb-card{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:36px 1fr;gap:10px 11px;align-items:center;padding:0;border:0;border-radius:0}
+.steps>*,.launch-grid>.kb-card{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:36px 1fr;gap:10px 11px;align-items:center;padding:0;border:0;border-radius:0;background:transparent}
 .steps>*::before,.launch-grid>*::before{display:grid;place-items:center;position:static;content:counter(phase);width:44px;min-height:36px;border:1px solid var(--fine);border-radius:7px;background:var(--surface-blue);color:var(--ink);font-size:16px}
 .step-icon{grid-column:2;grid-row:1;justify-self:end;width:26px;height:26px;border:0}
 .step-icon{background:none}
@@ -301,7 +299,7 @@ img{max-width:100%;height:auto;display:block}
   .product-nav .nav-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-height:60svh;overflow:auto;overscroll-behavior:contain}
   .product-nav a{white-space:normal;line-height:1.35}
   .steps,.launch-grid,.cards,.checks,.kb-contact .kb-wrap{grid-template-columns:minmax(0,1fr)}
-  .steps>*,.kb-section .launch-grid .kb-card{grid-template-columns:32px 26px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:9px}
+  .steps>*,.launch-grid>.kb-card{grid-template-columns:32px 26px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:9px}
   .steps>*::before,.launch-grid>*::before{width:32px;min-height:30px;font-size:14px}
   .step-icon{margin:2px 0 0}
   .step-copy{grid-column:3;grid-row:1;padding:10px 11px 11px}
