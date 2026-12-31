@@ -297,7 +297,7 @@ img{max-width:100%;height:auto;display:block}
   .product-nav details{display:block}
   .product-nav summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
   .product-nav summary:focus-visible{outline-color:var(--white);outline-offset:-3px}
-  .product-nav .nav-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-height:60svh;overflow:auto;overscroll-behavior:contain}
+  .product-nav .nav-menu{position:absolute;inset:100% var(--gutter) auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;max-height:60svh;padding:0 10px 6px;overflow:auto;overscroll-behavior:contain;background:var(--navy);box-shadow:var(--depth)}
   .product-nav a{white-space:normal}
   .steps,.launch-grid,.cards,.checks,.kb-contact .kb-wrap{grid-template-columns:minmax(0,1fr)}
   .steps>*,.launch-grid>.kb-card{grid-template-columns:32px 26px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:9px}

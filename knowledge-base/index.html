@@ -7,7 +7,7 @@
 <title>1SOFT: Корпоративная база знаний</title>
 <meta name="description" content="Корпоративная база знаний 1SOFT: ИИ-поиск по документам, 1С и Битрикс24. Ответы со ссылками на источники, учёт прав доступа, локальное размещение." />
 <link rel="canonical" href="https://1soft.by/product/1soft-korporativnaya-baza-znaniy.html">
-<link rel="stylesheet" href="knowledge-base.css?v=7">
+<link rel="stylesheet" href="knowledge-base.css?v=8">
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="https://1soft.by/" aria-label="ЮКОЛА-ИНФО-Брест — главная"><img alt="ЮКОЛА-ИНФО-Брест" width="523" height="166" src="assets/yukola-logo.jpg"></a><nav class="main-nav" aria-label="Основное меню"><a href="https://1soft.by/product/">Решения</a><a href="https://1soft.by/introduction/">Внедрение</a><a href="https://1soft.by/projects/">Проекты</a><a href="https://1soft.by/price_lists/">Прайс</a><a href="https://1soft.by/news/">Новости</a><a href="https://1soft.by/company/">О компании</a><a href="https://1soft.by/contacts/">Контакты</a></nav><a class="primary-phone" href="tel:+375175510055">+375 17 55 100 55</a><details><summary>Меню</summary><nav aria-label="Основное меню"><a href="https://1soft.by/product/">Решения</a><a href="https://1soft.by/introduction/">Внедрение</a><a href="https://1soft.by/projects/">Проекты</a><a href="https://1soft.by/price_lists/">Прайс</a><a href="https://1soft.by/news/">Новости</a><a href="https://1soft.by/company/">О компании</a><a href="https://1soft.by/contacts/">Контакты</a></nav></details></div></header>
@@ -42,7 +42,7 @@
 </div>
 </div>
 </section>
-<nav class="product-nav" aria-label="Разделы страницы"><div class="wrap"><a href="#kb-process">Как это работает</a><a href="#kb-demo">Демонстрация</a><a href="#kb-features">Возможности</a><a href="#kb-sources">Интеграции</a><a href="#kb-scenarios">Сценарии</a><a href="#kb-security">Безопасность</a><a href="#kb-faq">Частые вопросы</a><a href="#kb-contact" class="nav-contact">Запросить демонстрацию</a><details><summary>Разделы страницы</summary><div class="nav-menu"><a href="#kb-process">Как это работает</a><a href="#kb-demo">Демонстрация</a><a href="#kb-features">Возможности</a><a href="#kb-sources">Интеграции</a><a href="#kb-scenarios">Сценарии</a><a href="#kb-security">Безопасность</a><a href="#kb-faq">Частые вопросы</a><a href="#kb-contact" class="nav-contact">Запросить демонстрацию</a></div></details></div></nav>
+<nav class="product-nav" aria-label="Разделы страницы"><div class="wrap"><a href="#kb-process">Как это работает</a><a href="#kb-demo">Демонстрация</a><a href="#kb-features">Возможности</a><a href="#kb-sources">Интеграции</a><a href="#kb-scenarios">Сценарии</a><a href="#kb-security">Безопасность</a><a href="#kb-effects">Эффект</a><a href="#kb-launch">Внедрение</a><a href="#kb-faq">Частые вопросы</a><a href="#kb-contact" class="nav-contact">Запросить демонстрацию</a><details><summary>Разделы страницы</summary><div class="nav-menu"><a href="#kb-process">Как это работает</a><a href="#kb-demo">Демонстрация</a><a href="#kb-features">Возможности</a><a href="#kb-sources">Интеграции</a><a href="#kb-scenarios">Сценарии</a><a href="#kb-security">Безопасность</a><a href="#kb-effects">Эффект</a><a href="#kb-launch">Внедрение</a><a href="#kb-faq">Частые вопросы</a><a href="#kb-contact" class="nav-contact">Запросить демонстрацию</a></div></details></div></nav>
 <section class="kb-section" id="kb-process">
 <div class="kb-wrap">
 <h2>Как работает решение</h2>
@@ -193,19 +193,20 @@ function updateCurrentSection() {
   const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   const section = atBottom ? sections.at(-1) : sections.findLast(item => item.getBoundingClientRect().top <= offset);
   const nextHash = section ? '#' + section.id : '';
-  if (nextHash === activeHash) return;
-  activeHash = nextHash;
-
-  for (const link of links) {
-    if (link.hash === nextHash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  if (nextHash !== activeHash) {
+    activeHash = nextHash;
+    for (const link of links) {
+      if (link.hash === nextHash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
   }
 
   const desktopLink = links.find(link => link.hash === nextHash);
   if (desktopLink?.offsetWidth && navStrip.scrollWidth > navStrip.clientWidth) {
     const item = desktopLink.getBoundingClientRect();
     const strip = navStrip.getBoundingClientRect();
-    navStrip.scrollLeft += item.left < strip.left ? item.left - strip.left : Math.max(0, item.right - strip.right);
+    const shift = item.left < strip.left ? item.left - strip.left : Math.max(0, item.right - strip.right);
+    if (shift) navStrip.scrollLeft += shift;
   }
 }
 
@@ -221,6 +222,12 @@ document.fonts.ready.then(scheduleCurrentSection);
 updateCurrentSection();
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) menu.open = false;
+});
+menu.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    summary.focus();
+  }
 });
 </script>
 </body>
